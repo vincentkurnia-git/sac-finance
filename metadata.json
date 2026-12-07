@@ -1,0 +1,6 @@
+{
+  "name": "SakuPintar — Dasbor Kecerdasan Keuangan Pribadi",
+  "description": "Sistem kecerdasan keuangan pribadi berbahasa Indonesia untuk memantau pengeluaran, anggaran, kebutuhan vs keinginan, target tabungan, dan rekomendasi hemat berbasis data transaksi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

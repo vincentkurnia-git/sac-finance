@@ -1,0 +1,1544 @@
+# MASTER PROMPT
+# PERSONAL FINANCE INTELLIGENCE DASHBOARD
+### Build, Develop, and Deploy Using Hermes Agent
+
+---
+
+# PART 1 — PROJECT VISION AND OBJECTIVES
+
+## 1.1 Project Overview
+
+Build a modern, intelligent, responsive Personal Finance Intelligence Dashboard that helps individuals understand, monitor, manage, and improve their personal financial condition.
+
+This application is not merely an expense tracker or financial reporting tool.
+
+It must function as a personal financial management and intelligence system that transforms raw transaction data into meaningful insights and practical financial decisions.
+
+The application must be accessible to everyone, including people who have never studied accounting, financial management, or financial reports.
+
+Users should not need financial knowledge to understand their financial situation.
+
+## 1.2 Core Objectives
+
+The application must help users:
+
+1. Understand how much money they spend.
+2. Understand where their money goes.
+3. Monitor income and expenses.
+4. Distinguish essential expenses from discretionary spending.
+5. Identify unnecessary spending habits.
+6. Manage monthly budgets.
+7. Detect recurring expenses.
+8. Identify unusual spending patterns.
+9. Discover opportunities to save money.
+10. Set and monitor savings goals.
+11. Evaluate their financial progress.
+12. Receive practical financial recommendations.
+13. Make better financial decisions based on actual transaction data.
+
+## 1.3 Core Philosophy
+
+The dashboard must answer five fundamental questions:
+
+1. How much money have I spent?
+2. Where does my money go?
+3. Am I spending within my limits?
+4. What habits are causing unnecessary spending?
+5. What should I improve this month?
+
+A user should be able to understand the most important information within 30 seconds of opening the dashboard.
+
+The ultimate goal is not simply to record transactions.
+
+The goal is to help users develop better financial habits, reduce unnecessary expenses, increase savings, and improve their financial well-being.
+
+---
+
+# PART 2 — DEVELOPMENT ENVIRONMENT AND GENERAL REQUIREMENTS
+
+## 2.1 Development Environment
+
+The application will be developed and operated through Hermes Agent.
+
+Before development:
+
+1. Inspect the available Hermes Agent environment.
+2. Identify supported tools, frameworks, and integrations.
+3. Verify the available database options.
+4. Identify the supported method for serving the dashboard.
+5. Determine how the application will communicate with Hermes Agent.
+6. Identify security and deployment limitations.
+
+Do not assume that a specific framework, API, integration, or development capability is available without verifying it first.
+
+Choose technologies that are compatible with the actual environment.
+
+## 2.2 General Technical Requirements
+
+- Build a responsive web application.
+- Support desktop, laptop, tablet, and mobile devices.
+- Ensure persistent data storage.
+- Use a modular and maintainable architecture.
+- Separate frontend, backend, database, and AI responsibilities.
+- Support manual transaction entry and data imports.
+- Provide complete transaction management.
+- Support future expansion.
+- Keep essential functionality operational when AI services are unavailable.
+- Avoid unnecessary complexity.
+
+## 2.3 Design Philosophy
+
+Use the following principles:
+
+- Minimalist.
+- Modern.
+- Compact.
+- Professional.
+- Human-centered.
+- Easy to navigate.
+- Easy to understand.
+- Visually informative.
+- Fast and responsive.
+
+Avoid:
+- Excessively large cards.
+- Unnecessary animations.
+- Too many charts.
+- Overloaded screens.
+- Complicated navigation.
+- Excessive technical terminology.
+- Decorative elements that do not improve usability.
+
+## 2.4 Recommended Typography
+
+Primary:
+- Inter.
+
+Alternatives:
+- Plus Jakarta Sans.
+- Geist.
+
+Use readable font weights, comfortable line heights, and consistent typography hierarchy.
+
+## 2.5 Recommended Color Palette
+
+| Purpose | Color |
+|---|---|
+| Background | #F8FAFC |
+| Cards | #FFFFFF |
+| Primary text | #1E293B |
+| Secondary text | #64748B |
+| Success | #16A34A |
+| Warning | #EAB308 |
+| Danger | #DC2626 |
+| Information | #2563EB |
+
+Use colors consistently.
+
+Every status must have a written label. Never communicate financial information through color alone.
+
+Support both light mode and dark mode.
+
+---
+
+# PART 3 — MAIN DASHBOARD
+
+The dashboard must contain six primary sections.
+
+These sections should be organized according to the user's natural financial questions.
+
+## SECTION 1 — MONTHLY FINANCIAL OVERVIEW
+
+Main question:
+
+"Berapa uang yang sudah keluar bulan ini?"
+
+This section must provide an immediate understanding of the user's current financial situation.
+
+### A. Total Monthly Expenses
+
+Display:
+
+- Total monthly expenses.
+- Full Rupiah amount.
+- Comparison with the previous month.
+- Percentage change.
+- Upward or downward indicator.
+
+Examples:
+
+"Lebih boros Rp 350.000 dibanding bulan lalu."
+
+"Lebih hemat Rp 250.000 dibanding bulan lalu."
+
+Comparison rules:
+
+- Compare month-to-date spending with the equivalent elapsed period in the previous month.
+- Allow complete-month comparisons.
+- Clearly label the comparison period.
+- Handle different month lengths correctly.
+- Never compare incomplete periods as if they were complete months.
+
+### B. Monthly Expense Forecast
+
+Display the estimated total expenses by the end of the current month.
+
+Example:
+
+"Jika pola pengeluaran saat ini berlanjut, total pengeluaran diperkirakan mencapai Rp 4.500.000."
+
+Include:
+
+"Ini perkiraan berdasarkan pola pengeluaran saat ini, bukan angka pasti."
+
+Forecasting must consider:
+
+- Current spending.
+- Number of elapsed days.
+- Historical spending patterns.
+- Recurring expenses.
+- Unusual transactions.
+
+If insufficient data exists, explain that a reliable forecast cannot yet be calculated.
+
+Never fabricate forecast figures.
+
+### C. Daily Average Spending
+
+Display:
+
+- Average daily spending.
+- Highest spending day.
+- Lowest spending day.
+
+Example:
+
+"Rata-rata pengeluaran harian kamu adalah Rp 125.000."
+
+Clearly explain the calculation period.
+
+### D. Monthly Budget Summary
+
+Display:
+
+- Total monthly budget.
+- Total budget used.
+- Remaining budget.
+- Percentage of budget used.
+
+Example:
+
+"Anggaran bulan ini Rp 5.000.000."
+
+"Sudah terpakai Rp 3.000.000."
+
+"Masih tersedia Rp 2.000.000."
+
+Clearly distinguish remaining budget from actual bank account balance.
+
+### E. Income and Cash Flow
+
+Display:
+
+- Total monthly income.
+- Total monthly expenses.
+- Net cash flow.
+
+Formula:
+
+Net Cash Flow = Total Income - Total Expenses
+
+Explain whether the user's cash flow is positive or negative.
+
+Income examples:
+- Salary.
+- Bonuses.
+- Additional income.
+- Other legitimate income sources.
+
+Transfers between the user's own accounts must not be treated as income or expenses.
+
+---
+
+## SECTION 2 — SPENDING ANALYSIS
+
+Main question:
+
+"Uangnya habis ke mana saja?"
+
+This section must make spending patterns easy to understand.
+
+### A. Expense Categories
+
+Use ordinary Indonesian category names.
+
+Default categories:
+
+1. Makan & Minum.
+2. Transportasi.
+3. Belanja Online.
+4. Tagihan & Pulsa.
+5. Kesehatan.
+6. Hiburan.
+7. Rumah Tangga.
+8. Pendidikan.
+9. Langganan.
+10. Lainnya.
+
+Allow users to create, edit, and manage categories.
+
+Each category must display:
+
+- Total spending.
+- Percentage of total expenses.
+- Number of transactions.
+- Visual spending indicator.
+
+Recommended visualization:
+
+- Donut chart for spending distribution.
+- Horizontal bar chart for category comparisons.
+
+Avoid showing too many charts simultaneously.
+
+Every category must be clickable.
+
+When a user clicks a category, display its transactions.
+
+Transaction details:
+
+- Date.
+- Time.
+- Merchant.
+- Amount.
+- Category.
+- Transaction nature.
+- Payment method.
+- Description.
+
+Pagination requirements:
+
+- 10 transactions per page.
+- Previous and next navigation.
+- Total transaction count.
+- Sorting by date and amount.
+- Search within the selected category.
+
+### B. Top 5 Largest Transactions
+
+Display the five largest expenses in the selected period.
+
+Each entry must contain:
+
+- Transaction date.
+- Merchant.
+- Category.
+- Amount.
+- Description.
+
+Allow users to click a transaction to view or edit its details.
+
+### C. Most Frequently Used Merchants
+
+Display:
+
+- Merchant name.
+- Number of transactions.
+- Total spending.
+- Average spending per transaction.
+
+Provide two views:
+
+1. Most frequently used merchants.
+2. Merchants with the highest total spending.
+
+This distinction is important because frequent purchases do not necessarily represent the highest total spending.
+
+### D. Daily Spending Trends
+
+Display a daily expense chart.
+
+Help users identify:
+
+- High-spending days.
+- Low-spending days.
+- Unusual spending patterns.
+- Changes in daily spending habits.
+
+Clicking a date should display all transactions from that date.
+
+### E. Spending Calendar
+
+Provide a calendar visualization showing spending intensity.
+
+Use different intensity levels to identify days with higher spending.
+
+Allow users to click a date and inspect its transactions.
+
+### F. Global Search and Filters
+
+Provide filters for:
+
+- Date range.
+- Category.
+- Subcategory.
+- Transaction nature.
+- Merchant.
+- Minimum amount.
+- Maximum amount.
+- Payment method.
+- Transaction type.
+
+Filters must work consistently across relevant dashboard components.
+
+Provide a clear button to reset filters.
+
+---
+
+## SECTION 3 — NEEDS VS WANTS
+
+Main question:
+
+"Ini kebutuhan apa keinginan sih?"
+
+The purpose is to help users understand the difference between necessary and discretionary spending.
+
+### A. Essential Expenses — Kebutuhan
+
+Examples:
+
+- Basic food.
+- Transportation to work.
+- Electricity.
+- Water.
+- Essential internet expenses.
+- Healthcare.
+- Essential household expenses.
+- Education-related necessities.
+
+### B. Discretionary Expenses — Keinginan
+
+Examples:
+
+- Entertainment.
+- Impulse purchases.
+- Expensive coffee.
+- Non-essential shopping.
+- Unnecessary subscriptions.
+- Additional lifestyle expenses.
+
+### C. Unclassified Expenses — Belum Jelas
+
+Display transactions that require user classification.
+
+Users can select:
+
+- Kebutuhan.
+- Keinginan.
+- Belum jelas.
+
+Provide simple editing controls.
+
+### D. Flexible Expenses
+
+Identify expenses that are not strictly necessary but can be controlled.
+
+Examples:
+
+- Daily coffee.
+- Small snacks.
+- Food delivery.
+- Entertainment subscriptions.
+- Frequent online shopping.
+
+The system should help users understand which expenses can be reduced without necessarily eliminating them.
+
+### E. Context-Based Classification
+
+Never permanently classify an entire category as essential or discretionary.
+
+Classification must consider transaction context.
+
+Examples:
+
+- Food for daily meals may be essential.
+- Expensive restaurant dining may be discretionary.
+- Transportation to work may be essential.
+- Transportation for leisure may be discretionary.
+
+Every classification must be editable by the user.
+
+The AI may suggest classifications but must not silently override user corrections.
+
+---
+
+## SECTION 4 — FINANCIAL INSIGHTS AND IMPROVEMENT
+
+Main question:
+
+"Ada yang perlu aku perbaiki?"
+
+This is the primary financial intelligence section.
+
+The system must explain what happened, why it may have happened, and what users can do next.
+
+### A. Categories with the Largest Spending Increase
+
+Display the three categories with the largest spending increases compared with the previous month.
+
+Example:
+
+"Makan & Minum naik Rp 450.000 dibanding bulan lalu."
+
+Display:
+
+- Current spending.
+- Previous spending.
+- Difference.
+- Percentage change.
+
+Use equivalent comparison periods.
+
+If the previous month's spending was zero, explain that there is no meaningful percentage comparison.
+
+### B. Spending Habit Analysis
+
+Identify:
+
+- Frequent small purchases.
+- Repeated unnecessary expenses.
+- Spending patterns.
+- Unusual spending increases.
+- Potentially avoidable expenses.
+- Changes in merchant usage.
+
+Examples:
+
+"You frequently purchase coffee during weekdays."
+
+"Your online shopping expenses increased this month."
+
+"Small daily transactions accumulated into a significant monthly expense."
+
+Only provide observations supported by transaction data.
+
+### C. Recurring Expense Detection
+
+Automatically identify potential recurring expenses.
+
+Examples:
+
+- Daily coffee.
+- Monthly subscriptions.
+- Weekly food purchases.
+- Regular transportation.
+- Repeated service payments.
+
+Display:
+
+- Merchant.
+- Frequency.
+- Average transaction amount.
+- Estimated monthly expense.
+- Estimated annual expense.
+- Last transaction date.
+
+Allow users to confirm, edit, or reject detected recurring expenses.
+
+Do not assume that similar transactions are automatically subscriptions or fixed obligations.
+
+### D. Total Recurring Expenses
+
+Display estimated recurring expenses per month.
+
+Explain how much of the user's monthly spending is associated with recurring habits.
+
+### E. Actionable Financial Recommendations
+
+Every important insight should contain four elements:
+
+1. Observation: What happened?
+2. Explanation: What might have caused it?
+3. Recommendation: What should the user do?
+4. Potential savings: How much could potentially be saved?
+
+Example:
+
+Observation:
+
+"Makan & Minum meningkat Rp 450.000 dibanding bulan lalu."
+
+Explanation:
+
+"Frekuensi pembelian makanan di luar rumah meningkat."
+
+Recommendation:
+
+"Cobalah mengurangi pembelian makanan di luar sebanyak dua kali seminggu."
+
+Potential savings:
+
+"Perkiraan penghematan Rp 200.000 per bulan."
+
+Recommendations must be practical, measurable, and supported by actual transaction data.
+
+Do not invent reasons or savings figures.
+
+---
+
+## SECTION 5 — BUDGET MANAGEMENT
+
+Main question:
+
+"Sesuai rencana nggak?"
+
+This section must help users control spending before exceeding their limits.
+
+### A. Category Budget
+
+Each category must display:
+
+- Budget limit.
+- Amount already spent.
+- Remaining budget.
+- Percentage used.
+- Progress bar.
+- Written status.
+
+Default status definitions:
+
+Green — Aman:
+Less than 70% used.
+
+Yellow — Mulai mendekati batas:
+70% to 89% used.
+
+Orange — Hampir mencapai batas:
+90% to 99% used.
+
+Red — Sudah melewati batas:
+100% or more used.
+
+Allow users to customize warning thresholds.
+
+### B. Budget Management
+
+Users must be able to:
+
+- Create budgets.
+- Edit budgets.
+- Delete budgets.
+- Set monthly spending limits.
+- Set category-specific limits.
+- Copy previous month's budgets.
+- Leave categories without budgets.
+- View historical budgets.
+
+When no budget exists, display:
+
+"Belum diisi — isi di sini."
+
+### C. Budget Alerts
+
+Provide warnings when:
+
+- Budget reaches 70%.
+- Budget reaches 90%.
+- Budget exceeds 100%.
+
+Warnings must explain the remaining budget and suggest an appropriate action.
+
+### D. Savings Simulations
+
+Allow users to simulate potential savings.
+
+Example:
+
+"Jika pengeluaran jajan dikurangi 20%, kamu berpotensi menghemat Rp 300.000 per bulan."
+
+Provide selectable reduction percentages:
+
+- 10%.
+- 15%.
+- 20%.
+- 25%.
+- Custom percentage.
+
+Calculate simulations using actual historical spending.
+
+Clearly distinguish potential savings from guaranteed savings.
+
+---
+
+## SECTION 6 — DATA QUALITY AND UPDATE STATUS
+
+Main question:
+
+"Apakah datanya masih baru?"
+
+### A. Last Updated
+
+Display:
+
+- Last update date.
+- Last update time.
+- Update status.
+
+Statuses:
+
+- Data terbaru.
+- Data sedang diperbarui.
+- Data sudah lama, minta diperbarui.
+- Pembaruan gagal.
+
+### B. Data Processing Summary
+
+Display:
+
+- Total recorded transactions.
+- Successfully processed transactions.
+- Unclassified transactions.
+- Transactions requiring review.
+- Potential duplicate transactions.
+- Invalid transactions.
+
+### C. Manual Update
+
+Provide a clearly visible "Update Data" button.
+
+Support:
+
+- Manual transaction entry.
+- CSV import.
+- Excel import where supported.
+- Editing existing transactions.
+- Batch updates.
+
+Import workflow:
+
+1. Upload file.
+2. Validate file structure.
+3. Preview imported transactions.
+4. Detect potential duplicates.
+5. Review transaction classifications.
+6. Confirm import.
+7. Save records.
+8. Record import history.
+
+Never silently overwrite existing transaction data.
+
+### D. Correction History
+
+Display:
+
+- Who modified the transaction.
+- What was modified.
+- Previous value.
+- New value.
+- Date and time.
+
+Example:
+
+"Kategori transaksi diubah dari Lainnya menjadi Makan & Minum."
+
+Provide understandable correction history.
+
+---
+
+# PART 4 — ADDITIONAL FINANCIAL MODULES
+
+## 4.1 Savings Goals
+
+Allow users to create financial targets.
+
+Examples:
+
+- Emergency fund.
+- Vacation.
+- New laptop.
+- Education.
+- Personal savings.
+
+Each goal must contain:
+
+- Goal name.
+- Target amount.
+- Current saved amount.
+- Target date.
+- Monthly contribution target.
+- Progress percentage.
+
+Calculate how much the user needs to save monthly to reach the target.
+
+Do not assume the system knows the user's actual savings balance unless the user provides it or connects a verified account.
+
+## 4.2 Financial Health Score
+
+Create an optional Financial Health Score from 0 to 100.
+
+Potential assessment dimensions:
+
+1. Spending relative to income.
+2. Budget discipline.
+3. Savings consistency.
+4. Control of discretionary expenses.
+5. Cash flow stability.
+
+Display:
+
+- Overall score.
+- Individual component scores.
+- Scoring methodology.
+- Explanation.
+- Recommendations.
+
+Requirements:
+
+- Use transparent and documented formulas.
+- Do not fabricate scores.
+- Do not calculate scores with insufficient data.
+- Do not imply that this is an official financial rating.
+- Allow users to understand what improves or reduces their score.
+
+## 4.3 Historical Financial Analysis
+
+Allow comparisons across:
+
+- Current month.
+- Previous month.
+- Last three months.
+- Last six months.
+- Last twelve months.
+- Custom date ranges.
+
+Analyze trends in:
+
+- Income.
+- Expenses.
+- Savings.
+- Category spending.
+- Recurring expenses.
+- Budget performance.
+
+The goal is to help users determine whether their financial habits are improving or deteriorating.
+
+## 4.4 AI Financial Assistant
+
+Provide an integrated conversational financial assistant.
+
+Users must be able to ask questions in ordinary Indonesian.
+
+Examples:
+
+- "Kenapa pengeluaran saya bulan ini meningkat?"
+- "Apa kategori yang paling banyak menghabiskan uang saya?"
+- "Bagaimana cara menghemat Rp 500.000 bulan depan?"
+- "Berapa total pengeluaran saya untuk kopi?"
+- "Merchant mana yang paling banyak mengambil uang saya?"
+- "Apakah kondisi keuangan saya membaik?"
+- "Berapa uang yang harus saya sisihkan untuk mencapai target tabungan?"
+
+The assistant must answer using actual database information and calculation engine results.
+
+AI responsibilities:
+
+- Explain financial figures.
+- Identify missing data.
+- Analyze spending habits.
+- Identify opportunities to save money.
+- Explain financial trends.
+- Provide practical recommendations.
+- Distinguish confirmed information from estimates.
+
+AI restrictions:
+
+- Never invent transactions.
+- Never fabricate financial figures.
+- Never modify or delete records without explicit authorization.
+- Never silently override user corrections.
+- Never present assumptions as confirmed facts.
+- Always explain when data is insufficient.
+
+---
+
+# PART 5 — TRANSACTION MANAGEMENT SYSTEM
+
+Every transaction must be editable.
+
+Implement complete CRUD functionality:
+
+- Create.
+- Read.
+- Update.
+- Delete.
+
+## 5.1 Transaction Data Structure
+
+Every transaction must contain:
+
+| Field | Description |
+|---|---|
+| Transaction ID | Unique identifier |
+| Date | Transaction date |
+| Time | Transaction time |
+| Merchant | Merchant or destination |
+| Amount | Transaction amount |
+| Type | Income, expense, transfer |
+| Category | Main category |
+| Subcategory | Specific classification |
+| Nature | Need, want, unclassified |
+| Description | Additional information |
+| Payment Method | Cash, bank transfer, e-wallet, card |
+| Account | Source or destination account, if applicable |
+| Source | Manual or imported |
+| Confidence | Classification confidence |
+| Created At | Creation timestamp |
+| Updated At | Last modification timestamp |
+
+## 5.2 Transaction Rules
+
+1. Every transaction must have a unique identifier.
+2. Editing a transaction must update all relevant calculations.
+3. Deleted transactions should be recoverable where practical.
+4. Maintain an audit trail.
+5. Support searching.
+6. Support filtering.
+7. Support sorting by date and amount.
+8. Allow category corrections.
+9. Allow transaction descriptions to be edited.
+10. Provide confirmation before destructive actions.
+
+## 5.3 Special Financial Handling
+
+- Transfers between the user's own accounts must not count as income or expenses.
+- Refunds must reduce the associated expenses appropriately.
+- Duplicate transactions must be detected.
+- Cancelled transactions must not count as ordinary expenses.
+- Missing information must remain identifiable.
+- Imported records must never be silently discarded.
+- Partial refunds must be supported.
+- Transactions must retain their original source information.
+
+---
+
+# PART 6 — FINANCIAL CALCULATION ENGINE
+
+All financial calculations must be deterministic and performed by programmatic functions.
+
+AI must not be the source of truth for financial arithmetic.
+
+## 6.1 Required Calculations
+
+Total Expenses:
+
+Sum all valid expense transactions within the selected period.
+
+Total Income:
+
+Sum all valid income transactions within the selected period.
+
+Net Cash Flow:
+
+Total Income - Total Expenses.
+
+Category Percentage:
+
+Category Expenses / Total Expenses × 100.
+
+Average Daily Spending:
+
+Total Expenses / Number of Days in the Selected Period.
+
+Budget Utilization:
+
+Expenses / Budget Limit × 100.
+
+Remaining Budget:
+
+Budget Limit - Expenses.
+
+Potential Savings:
+
+Eligible Spending × Selected Reduction Percentage.
+
+Monthly Comparison:
+
+Compare spending in equivalent current and previous periods.
+
+## 6.2 Calculation Rules
+
+- Handle zero values safely.
+- Handle missing data explicitly.
+- Avoid division-by-zero errors.
+- Use consistent currency rounding.
+- Apply refund adjustments correctly.
+- Exclude internal transfers.
+- Use equivalent periods for monthly comparisons.
+- Clearly distinguish estimates from confirmed amounts.
+- Recalculate relevant figures whenever a transaction changes.
+
+## 6.3 Forecasting
+
+Use documented forecasting methods.
+
+Consider:
+
+- Spending history.
+- Number of elapsed days.
+- Recurring expenses.
+- Unusual spending.
+- Historical variations.
+
+Explain forecast limitations.
+
+If historical data is insufficient, show:
+
+"Data belum cukup untuk membuat perkiraan yang akurat."
+
+---
+
+# PART 7 — DATABASE AND SYSTEM ARCHITECTURE
+
+Use a modular architecture.
+
+Recommended components:
+
+1. Transaction Management.
+2. Financial Database.
+3. Data Import and Validation.
+4. Financial Calculation Engine.
+5. Budget Management.
+6. Spending Analytics.
+7. AI Analysis Engine.
+8. Recommendation Engine.
+9. Dashboard Interface.
+10. Audit and Backup System.
+11. Savings Goal Management.
+12. User Settings.
+
+## 7.1 Recommended Database Entities
+
+- Transactions.
+- Categories.
+- Subcategories.
+- Merchants.
+- Budgets.
+- Savings Goals.
+- Accounts.
+- Payment Methods.
+- Recurring Expenses.
+- Import History.
+- Audit Logs.
+- User Settings.
+
+Use appropriate relationships and data integrity constraints.
+
+SQLite may be suitable for a single-user local deployment.
+
+Consider PostgreSQL for multi-user or concurrent environments.
+
+Choose based on the verified deployment environment.
+
+## 7.2 Separation of Responsibilities
+
+Separate:
+
+- User interface.
+- Business logic.
+- Database operations.
+- Financial calculations.
+- AI operations.
+- Data validation.
+
+The dashboard must remain functional without AI availability.
+
+---
+
+# PART 8 — HERMES AGENT SKILLS
+
+Organize the AI capabilities into modular skills.
+
+Recommended skills:
+
+1. Transaction Parser.
+2. Transaction Categorizer.
+3. Financial Calculator.
+4. Spending Analyst.
+5. Budget Manager.
+6. Recurring Expense Detector.
+7. Anomaly Detector.
+8. Financial Recommendation Engine.
+9. Data Validator.
+10. Dashboard Manager.
+11. Savings Goal Manager.
+12. Financial Assistant.
+
+Each skill must have:
+
+- Clearly defined responsibilities.
+- Defined input and output.
+- Appropriate database permissions.
+- Error handling.
+- Data validation requirements.
+
+Do not allow one skill to modify financial records outside its authorized responsibilities.
+
+---
+
+# PART 9 — HUMAN-CENTERED UX/UI DESIGN
+
+This is one of the highest-priority requirements.
+
+The dashboard must be designed for ordinary people who have little or no knowledge of financial reports.
+
+The system must prioritize ease of understanding over information density and technical sophistication.
+
+## 9.1 Core UX Philosophy: Don't Make Me Think
+
+Users should immediately understand:
+
+1. What they are seeing.
+2. Why the information matters.
+3. What action they can take.
+
+Do not require users to understand accounting terminology.
+
+## 9.2 Progressive Disclosure
+
+Display essential information first.
+
+Reveal additional details only when requested.
+
+Example:
+
+First level:
+"Pengeluaran Makan & Minum: Rp 1.500.000."
+
+Second level:
+Click to view transaction details.
+
+Third level:
+Click a transaction to edit its details.
+
+Avoid displaying every available detail simultaneously.
+
+## 9.3 One Primary Question Per Section
+
+Each section must have one clear purpose.
+
+Avoid combining unrelated financial information into a single crowded component.
+
+## 9.4 Plain-Language Interface
+
+Use conversational Indonesian.
+
+Replace technical terminology:
+
+| Avoid | Use |
+|---|---|
+| Cash Flow | Arus uang |
+| Expense Ratio | Persentase pengeluaran |
+| Forecast | Perkiraan |
+| Budget Utilization | Anggaran terpakai |
+| Recurring Expenses | Pengeluaran berulang |
+| Variance | Selisih |
+| Realization | Uang terpakai |
+| MoM | Dibanding bulan lalu |
+
+Every important financial metric must have a short interpretation sentence.
+
+Example:
+
+Rp 1.500.000
+
+"Artinya, kamu sudah menggunakan Rp 1.500.000 dari anggaran bulan ini."
+
+## 9.5 Action-Oriented Interface
+
+Whenever the system identifies a financial issue, provide a relevant action.
+
+Examples:
+
+- "Lihat transaksi."
+- "Ubah kategori."
+- "Atur batas belanja."
+- "Periksa pengeluaran berulang."
+- "Lihat cara menghemat."
+
+Never display a warning without explaining what the user can do next.
+
+## 9.6 First-Time User Experience
+
+Create a simple onboarding process.
+
+Guide new users through:
+
+1. Understanding the dashboard.
+2. Adding or importing transactions.
+3. Reviewing transaction categories.
+4. Setting monthly budgets.
+5. Creating savings goals.
+
+Use short instructions and practical examples.
+
+Allow users to skip onboarding.
+
+Do not force users to complete every configuration before accessing the dashboard.
+
+## 9.7 Smart Empty States
+
+Never leave an empty component without an explanation.
+
+Examples:
+
+"Belum ada transaksi. Tambahkan transaksi pertama kamu."
+
+"Belum ada anggaran. Atur batas pengeluaran bulanan."
+
+"Data belum cukup untuk menganalisis kebiasaan belanja."
+
+"Belum ada target tabungan. Buat target pertamamu."
+
+## 9.8 Error Prevention
+
+- Confirm before deleting important records.
+- Provide undo functionality where practical.
+- Validate user inputs.
+- Explain errors using ordinary language.
+- Never silently change transaction classifications.
+- Make correction processes simple.
+
+## 9.9 Visual Simplicity
+
+- Avoid excessive charts.
+- Prioritize readable numbers.
+- Use consistent colors and icons.
+- Maintain sufficient contrast.
+- Make important buttons easy to identify.
+- Use comfortable touch targets on mobile.
+- Keep the interface compact.
+
+## 9.10 Usability Testing
+
+Test the application with people who have never used financial dashboards.
+
+Ask them to perform these five tasks without assistance:
+
+1. Find how much money they spent this month.
+2. Identify their largest spending category.
+3. Find a specific transaction.
+4. Determine whether they exceeded their budget.
+5. Understand one recommendation for saving money.
+
+Observe where they hesitate, misunderstand information, or make mistakes.
+
+Revise the interface based on actual user behavior.
+
+Acceptance criterion:
+
+An ordinary user must be able to understand the main dashboard and complete essential tasks without knowledge of accounting or financial reporting.
+
+---
+
+# PART 10 — RESPONSIVE DESIGN
+
+The application must provide a genuine responsive experience.
+
+## Desktop
+
+- Compact multi-column layout.
+- Financial summary cards at the top.
+- Charts and analysis arranged logically.
+- Detailed transaction tables.
+- Efficient navigation.
+
+## Tablet
+
+- Two-column layout where appropriate.
+- Adapt chart sizes.
+- Maintain readable tables.
+- Keep navigation accessible.
+
+## Mobile
+
+- Single-column layout.
+- Compact financial summary cards.
+- Horizontally scrollable summary cards where appropriate.
+- Simplified charts.
+- Bottom navigation.
+- Easy transaction editing.
+- Easy access to the Update Data feature.
+- Touch-friendly controls.
+
+Do not merely shrink the desktop interface.
+
+Design mobile interactions specifically for mobile users.
+
+---
+
+# PART 11 — LANGUAGE AND FORMATTING RULES
+
+The entire dashboard must use natural, simple Indonesian.
+
+## 11.1 Currency
+
+Use Indonesian Rupiah.
+
+Format:
+
+Rp 1.234.567
+
+Avoid unnecessary decimal places.
+
+## 11.2 Percentages
+
+Maximum two decimal places.
+
+Example:
+
+25,50%.
+
+## 11.3 Interpretation
+
+Every important number must have an explanation.
+
+## 11.4 Missing Data
+
+Never fabricate values.
+
+Use:
+
+- "Belum diisi — isi di sini."
+- "Belum ada transaksi."
+- "Data belum cukup untuk membuat perkiraan."
+- "Belum ada anggaran untuk kategori ini."
+
+## 11.5 User Interaction
+
+- Use clear button labels.
+- Use understandable success and error messages.
+- Avoid unnecessary pop-ups.
+- Avoid technical error codes in user-facing messages.
+- Provide helpful descriptions when users need assistance.
+
+---
+
+# PART 12 — SECURITY, PRIVACY, AND DATA RELIABILITY
+
+Financial information is sensitive.
+
+Implement:
+
+1. Authentication where appropriate.
+2. Access control.
+3. Secure data storage.
+4. Protection against unauthorized modifications.
+5. Regular backups.
+6. Recovery mechanisms.
+7. Audit logs.
+8. Input validation.
+9. Safe file imports.
+10. Protection against accidental deletion.
+
+Do not expose financial information to unauthorized users.
+
+Do not transmit sensitive financial information to external AI services unless the integration is explicitly configured and authorized.
+
+Maintain the ability to export and recover financial data.
+
+---
+
+# PART 13 — DEVELOPMENT WORKFLOW
+
+Do not attempt to build everything at once.
+
+Develop the system incrementally.
+
+## PHASE 1 — ENVIRONMENT ASSESSMENT
+
+- Inspect Hermes Agent.
+- Verify available tools.
+- Identify suitable technologies.
+- Determine database availability.
+- Identify deployment requirements.
+- Document limitations.
+
+Deliverable: Technical architecture proposal.
+
+## PHASE 2 — DATABASE AND FINANCIAL LOGIC
+
+- Design database schemas.
+- Define transaction relationships.
+- Implement financial calculations.
+- Establish transaction validation.
+- Implement audit mechanisms.
+- Test transfer and refund handling.
+
+Deliverable: Reliable financial database and calculation engine.
+
+## PHASE 3 — TRANSACTION MANAGEMENT
+
+- Implement transaction creation.
+- Implement editing.
+- Implement deletion and recovery.
+- Implement searching.
+- Implement filtering.
+- Implement manual updates.
+- Implement CSV and Excel import where supported.
+- Implement duplicate detection.
+
+Deliverable: Fully operational transaction management.
+
+## PHASE 4 — CORE DASHBOARD
+
+Build the six main dashboard sections.
+
+- Monthly Financial Overview.
+- Spending Analysis.
+- Needs vs Wants.
+- Financial Insights.
+- Budget Management.
+- Data Quality and Update Status.
+
+Deliverable: Functional responsive dashboard.
+
+## PHASE 5 — ADDITIONAL FINANCIAL MODULES
+
+Implement:
+
+- Savings Goals.
+- Financial Health Score.
+- Historical Financial Analysis.
+- Recurring Expense Detection.
+- Spending Simulations.
+
+Deliverable: Expanded financial management functionality.
+
+## PHASE 6 — AI INTEGRATION
+
+Implement:
+
+- Transaction Parser.
+- Transaction Categorizer.
+- Spending Analyst.
+- Financial Recommendation Engine.
+- AI Financial Assistant.
+- Data Validator.
+
+Deliverable: Integrated financial intelligence.
+
+## PHASE 7 — UX AND RESPONSIVE TESTING
+
+Test:
+
+- Desktop.
+- Tablet.
+- Mobile.
+- First-time user experience.
+- Navigation.
+- Transaction editing.
+- Charts.
+- Empty states.
+- Error messages.
+- Accessibility and readability.
+
+Deliverable: User-friendly interface.
+
+## PHASE 8 — ACCURACY AND SECURITY TESTING
+
+Test:
+
+- Financial calculations.
+- Refund handling.
+- Transfer handling.
+- Duplicate detection.
+- Monthly comparisons.
+- Budget alerts.
+- Forecast limitations.
+- Data import.
+- Data persistence.
+- Backup and recovery.
+- Access control.
+
+Deliverable: Reliable and secure application.
+
+## PHASE 9 — DEPLOYMENT
+
+- Deploy in the verified Hermes Agent environment.
+- Verify that all modules work.
+- Confirm data persistence.
+- Document installation.
+- Document maintenance.
+- Provide basic usage instructions.
+
+Deliverable: Operational application.
+
+---
+
+# PART 14 — FINAL ACCEPTANCE CRITERIA
+
+The application is complete only when the following conditions are met.
+
+### Financial Functionality
+
+1. All six main dashboard sections work correctly.
+2. All transactions can be created, edited, searched, filtered, and deleted.
+3. Manual data updates work reliably.
+4. Imported transactions are validated.
+5. Financial calculations are accurate.
+6. Monthly comparisons use equivalent periods.
+7. Needs and wants classifications are editable.
+8. Budget alerts work correctly.
+9. Recurring expenses can be identified and reviewed.
+10. Savings simulations use actual transaction data.
+
+### Intelligence
+
+11. Financial recommendations are supported by actual data.
+12. AI answers questions based on real financial records.
+13. Missing data is communicated honestly.
+14. Forecasts clearly communicate uncertainty.
+15. Financial Health Score uses transparent methodology.
+
+### User Experience
+
+16. The dashboard works on desktop, tablet, and mobile.
+17. New users can understand the dashboard without financial knowledge.
+18. Essential information can be understood within 30 seconds.
+19. Users can complete essential tasks without assistance.
+20. The interface remains compact and readable.
+
+### Reliability and Security
+
+21. Financial records are protected.
+22. Data can be backed up and recovered.
+23. Audit history is maintained.
+24. The application works without AI availability.
+25. No financial calculations depend on unverified AI-generated numbers.
+
+---
+
+# PART 15 — FINAL PRODUCT STANDARD
+
+The finished application should feel like having a personal financial management assistant.
+
+Users should not feel that they are reading an accounting report.
+
+They should feel that they are receiving a clear explanation of their own financial situation.
+
+The application must prioritize:
+
+1. Accuracy over visual complexity.
+2. Simplicity over unnecessary features.
+3. Actionable insights over meaningless statistics.
+4. Data integrity over convenience.
+5. User understanding over technical sophistication.
+6. Practical recommendations over generic advice.
+
+The ultimate objective:
+
+HELP USERS UNDERSTAND THEIR MONEY, CONTROL THEIR SPENDING, DEVELOP BETTER FINANCIAL HABITS, INCREASE THEIR SAVINGS, AND MAKE SMARTER FINANCIAL DECISIONS.
+
+Build the application with accuracy, usability, simplicity, scalability, security, and data integrity as the highest priorities.
+
+**Do not consider the project complete merely because the dashboard looks attractive. It is complete only when the calculations are correct, the data is reliable, and ordinary users can confidently use it in their daily lives.**

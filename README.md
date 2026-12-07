@@ -1,11 +1,29 @@
-<div align="center">
+# SAC Kasflow — Dasbor Kecerdasan Keuangan Pribadi
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Aplikasi web kecerdasan keuangan pribadi berbahasa Indonesia yang dirancang untuk membantu pengguna awam memahami kondisi keuangan mereka dalam waktu kurang dari 30 detik, memantau anggaran, memisahkan kebutuhan vs keinginan, mendeteksi pengeluaran berulang, mengelola target tabungan, dan berkonsultasi dengan Asisten Keuangan berbasis data nyata.
 
-  <h1>Built with AI Studio</h2>
+## Arsitektur & Integrasi Hermes Agent
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+- **Frontend**: React 19, TypeScript, Tailwind CSS v4, visualisasi SVG interaktif (Donut, Batang Horizontal, Grafik Harian, Kalender Intensitas Pengeluaran), responsif untuk desktop, tablet, dan mobile.
+- **Backend**: Express + TypeScript (`server.ts`, port `3000`).
+- **Database**: SQLite persisten (`node:sqlite` bawaan Node.js 22+) disimpan di `./data/finance.db` lengkap dengan jejak audit (`audit_logs`) dan cadangan JSON.
+- **Mesin Hitung Deterministik**: `server/calculationEngine.ts` memastikan seluruh perhitungan Rupiah, perbandingan periode setara, deteksi berulang, simulasi hemat, dan skor kesehatan keuangan dilakukan oleh kode deterministik — bukan oleh AI.
+- **Skill Modular Hermes Agent**: `server/skills/` menyediakan 12 skill terpisah dengan batas izin jelas, dapat dipantau melalui `GET /api/hermes/skills`.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Cara Menjalankan di Hermes Agent / Lokal
 
-</div>
+1. Pastikan Node.js `>= 22.14` terpasang.
+2. Pasang dependensi:
+   ```bash
+   npm install
+   ```
+3. (Opsional) Salin `.env.example` menjadi `.env` dan isi `GEMINI_API_KEY` jika ingin mengaktifkan asisten percakapan AI Gemini. Tanpa kunci AI pun seluruh dasbor, kalkulasi, rekomendasi deterministik, dan impor data tetap berjalan normal.
+4. Jalankan mode pengembangan:
+   ```bash
+   npm run dev
+   ```
+5. Atau bangun dan jalankan mode produksi:
+   ```bash
+   npm run build
+   npm start
+   ```
